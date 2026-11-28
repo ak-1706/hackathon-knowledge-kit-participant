@@ -129,6 +129,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
 .venv
 env/
 venv/
@@ -139,6 +141,7 @@ venv.bak/
 #Custom
 .cache/
 snapshots/
+snapshots_zip/
 
 
 # Spyder project settings
