@@ -142,6 +142,9 @@ venv.bak/
 .cache/
 snapshots/
 snapshots_zip/
+results/
+*.sqlite*
+*.npy
 
 
 # Spyder project settings

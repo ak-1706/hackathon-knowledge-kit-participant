@@ -20,7 +20,10 @@ except ImportError:
             break
     from contract import Answer, Conflict, Snapshot, Source  # noqa: F401
 
-from engine import KnowledgeSystem
+try:
+    from engine import KnowledgeSystem
+except ImportError:
+    from starter.engine import KnowledgeSystem
 
 
 def build() -> KnowledgeSystem:

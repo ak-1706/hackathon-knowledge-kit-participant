@@ -1152,9 +1152,21 @@ class Provider:
                 one_batch(indexes[:mid])
                 one_batch(indexes[mid:])
                 return
-            data = sorted(resp.data, key=lambda d: d.index)
+            data = list(getattr(resp, "data", None) or [])
+            if not data:
+                for idx in indexes:
+                    vectors[idx] = np.zeros(8, dtype=np.float32)
+                return
+            data = sorted(data, key=lambda d: getattr(d, "index", 0))
             for idx, item in zip(indexes, data):
-                vec = np.asarray(item.embedding, dtype=np.float32)
+                raw = getattr(item, "embedding", None)
+                if not raw:
+                    vectors[idx] = np.zeros(8, dtype=np.float32)
+                    continue
+                vec = np.asarray(raw, dtype=np.float32)
+                if vec.size <= 8 or not np.isfinite(vec).all():
+                    vectors[idx] = np.zeros(8, dtype=np.float32)
+                    continue
                 norm = float(np.linalg.norm(vec)) or 1.0
                 vectors[idx] = vec / norm
 
